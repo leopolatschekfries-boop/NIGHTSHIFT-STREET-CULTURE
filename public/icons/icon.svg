@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15191F"/><stop offset="1" stop-color="#090B0E"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37A5FF" stop-opacity="0"/><stop offset="1" stop-color="#37A5FF" stop-opacity="0.55"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.5"><stop offset="0" stop-color="#37A5FF" stop-opacity="0.28"/><stop offset="1" stop-color="#37A5FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <path d="M236 300 L120 470 M276 300 L392 470" stroke="url(#road)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 330 V352 M256 382 V412 M256 440 V470" stroke="#F5F6F7" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  <path d="M150 330 L196 118 H252 L300 250 L330 118 H382 L336 330 H282 L234 196 L204 330 Z" fill="#F5F6F7"/>
+  <path d="M318 330 L364 118 H382 L336 330 Z" fill="#37A5FF"/>
+  <rect x="120" y="296" width="272" height="6" rx="3" fill="#49E4E8" opacity="0.8"/>
+</svg>
