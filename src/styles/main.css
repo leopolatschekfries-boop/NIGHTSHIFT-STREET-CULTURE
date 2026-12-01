@@ -263,7 +263,7 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 60px);
   pointer-events: none;
 }
-.stage .car-svg { width: 100%; height: auto; position: relative; z-index: 1; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.55)); }
+.stage .car-svg { width: 100%; max-width: 640px; margin: 0 auto; height: auto; position: relative; z-index: 1; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.55)); }
 .stage .car-svg .wheel { transform-box: fill-box; transform-origin: center; }
 .stage.idle .car-svg { animation: carIdle 3.6s ease-in-out infinite; }
 @keyframes carIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
@@ -346,7 +346,6 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 .map-wrap svg { width: 100%; height: auto; }
 .district-shape { cursor: pointer; transition: opacity 0.2s; }
 .district-shape.locked { opacity: 0.35; }
-.district-shape.selected rect.zone { stroke-width: 2; }
 .poi circle { transition: r 0.2s; }
 
 /* ---------- market ---------- */
@@ -498,7 +497,16 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
   background: rgba(9, 11, 14, 0.75); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--grey);
   display: none; white-space: nowrap;
 }
-@media (orientation: portrait) and (max-width: 700px) { .rotate-hint.circuit { display: block; } }
+@media (orientation: portrait) and (max-width: 700px) { .rotate-hint.circuit { display: block; animation: hintOut 0.6s ease 5s forwards; } }
+@keyframes hintOut { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 560px) {
+  .hud-speed.top { top: calc(var(--safe-top) + 64px); }
+  .hud-drift { top: calc(var(--safe-top) + 132px); }
+  .rotate-hint { top: calc(var(--safe-top) + 210px); }
+  .hud-box strong { font-size: 17px; }
+  .hud-pos strong { font-size: 24px; }
+  .hud-minimap { width: 84px; height: 84px; }
+}
 
 /* ---------- results ---------- */
 .result-hero { text-align: center; padding: 18px 0 8px; }

@@ -77,3 +77,33 @@ nach `transaction.oncomplete` als erfolgreich.
 Das Spiel ist eine Single-Page-App ohne Routen in der URL (Hash-freie interne Navigation) → Refresh funktioniert immer.
 `sw.js` (generiert) cached die App-Shell beim Install, liefert Navigationen network-first mit Cache-Fallback
 und Assets cache-first.
+
+## Rendering-Pipeline
+
+| Ebene | Technik |
+|---|---|
+| Menü-Hintergrund | `AmbientScene` (Phaser): Skyline-Parallax, Regen, Lichtstreifen vorbeifahrender Autos, Neon-Flackern; Garagen-Variante mit Leuchtstoffröhren. Texturen werden einmal pro Distrikt erzeugt und gecacht. |
+| Menüs | DOM + CSS (`src/ui`), Event-Delegation über `data-action`, Re-Render nur des aktiven Screens nach Zustandsänderungen (per `requestAnimationFrame` gebündelt). |
+| Fahrzeuge (Menü) | `CarRenderer.renderSideView` erzeugt pro Aufruf ein SVG aus Karosserieparametern + `VisualConfig` (Lack/Finish, 7 Felgentypen, Tieferlegung, Lippe, Schweller, 5 Spoiler, Diffusor, Endrohre, Tönung, Bremssättel, Verschmutzung bei schlechtem Zustand). |
+| Fahrzeuge (Rennen) | `drawTopDown` zeichnet die Draufsicht in ein Canvas → Phaser-Textur. Für Drag Races wird die SVG-Seitenansicht gerastert. |
+| Strecken | `Rope`-Objekte (Asphalt-Querschnitt entlang der Mittellinie), Mittelstreifen, Curbs in Kurven, Gebäude/Container/Bäume/Palmen, Laternen-Lichtkegel (Additive Blend), Neonschilder. Deko wird alle 0,2 s auf den Kamera-Ausschnitt gecullt. |
+| Kamera | Folgt dem Spieler mit Vorausschau, dreht sich mit dem Fahrzeug (Auto zeigt immer nach oben) und zoomt bei Tempo heraus. Canvas läuft mit `devicePixelRatio` (max. 2, „Akku“-Modus 1,25) für scharfe Darstellung. |
+
+## Physik & KI (kurz)
+
+* `CarBody.step` (120 Hz Substeps): Antriebskraft = min(Leistung/Geschwindigkeit, Drehmoment im 1. Gang, Grip × Achslast-Anteil je Antriebsart); Widerstand = Luft + Rollreibung; automatische Gangwechsel unterbrechen die Zugkraft für die Schaltzeit des Getriebes (Upgrades verkürzen sie).
+* Querdynamik: Gierrate strebt `v·tan(δ)/Radstand` an, begrenzt durch Seitengrip; Handbremse bzw. Gas-Übersteuern (RWD) reduziert den Heck-Grip → Drift. Schräglaufwinkel > ~13° zählt als Drift.
+* `AIDriver`: bewegt sich in (Streckenposition, Querversatz). Zielgeschwindigkeit = Minimum über alle Kurven im Bremsweg-Horizont (`√(v_kurve² + 2·a_brems·d)`), Kurvengeschwindigkeit aus Krümmung und demselben Grip-Modell wie der Spieler, skaliert mit dem Schwierigkeitsprofil.
+* `pickOpponents` wählt reale Datenbankfahrzeuge + Tuning-Paket, deren PI zum Event passt (deterministisch per Seed).
+
+## Wirtschaft & Exploit-Schutz
+
+* Händler zahlen 88 % des Marktwerts → Kaufen und sofort Verkaufen ist immer ein Verlust (Test: „flipping without bargains“). Gewinn entsteht nur durch Schnäppchen, Verhandlung, Restaurierung oder Markttrends – alle zeitlich begrenzt.
+* Markt-Zufall und Verhandlungsergebnisse sind deterministisch aus dem gespeicherten RNG-Zustand bzw. einem Hash abgeleitet → Neuladen würfelt nichts neu.
+* Wiederholt man dasselbe Event am selben Tag, sinken die Belohnungen um 10 % pro Wiederholung (min. 50 %).
+* Challenges und Achievements zahlen genau einmal aus; Rennen verschleißen das Auto (Reparaturkosten als Credit-Senke), Startgelder werden beim Start fällig.
+* Spielzeit = `max(Gerätezeit, zuletzt gesehen)` → das Zurückstellen der Uhr hat keinen Effekt.
+
+## Test-Handle
+
+`src/main.ts` stellt `window.__NIGHTSHIFT__ = { app, store, races }` bereit. Es wird vom Browser-Smoke-Test (`scripts/e2e-smoke.cjs`) genutzt und erlaubt Debugging in den DevTools. Es umgeht keine Spielregeln – Änderungen laufen über denselben `GameStore`.

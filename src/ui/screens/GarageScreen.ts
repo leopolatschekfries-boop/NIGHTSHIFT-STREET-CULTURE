@@ -182,8 +182,8 @@ function styleTab(v: OwnedVehicle): string {
     `<button class="swatch ${vis[key].toLowerCase() === hex.toLowerCase() ? 'active' : ''}" style="background:${hex}" title="${name}" data-action="preview" data-key="${key}" data-value='"${hex}"' aria-label="${name}"></button>`;
   return `
     ${changes ? `<div class="card" style="position:sticky;top:0;z-index:3;border-color:rgba(255,138,66,0.4);margin-bottom:12px">
-      <div class="row between"><div><div class="tiny dim upper">${changes} Änderung${changes > 1 ? 'en' : ''}</div><div style="font-weight:900;font-size:18px" class="orange">${credits(cost)}</div></div>
-      <div class="row"><button class="btn sm ghost" data-action="preview-reset">Verwerfen</button><button class="btn sm orange" data-action="preview-apply">Kaufen</button></div></div>
+      <div class="row between wrap"><div><div class="tiny dim upper">${changes} Änderung${changes > 1 ? 'en' : ''}</div><div style="font-weight:900;font-size:18px" class="orange">${credits(cost)}</div></div>
+      <div class="row" style="flex:1;justify-content:flex-end;min-width:180px"><button class="btn sm ghost" data-action="preview-reset">Verwerfen</button><button class="btn sm orange" data-action="preview-apply">Kaufen</button></div></div>
     </div>` : '<p class="small dim" style="margin-top:0">Tippe auf eine Option für die Vorschau. Bezahlt wird erst beim Kaufen.</p>'}
     <div class="h-section">Lackierung</div>
     <div class="swatches">${PAINT_COLORS.map((c) => swatch('paint', c.hex, c.name)).join('')}</div>

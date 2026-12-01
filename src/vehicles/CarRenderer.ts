@@ -216,7 +216,7 @@ export function renderSideView(input: RenderInput, opts: SideViewOptions = {}): 
        <rect x="${r1(x1 - 9)}" y="${r1(frontBumperY - 3)}" width="7" height="3" rx="1.5" fill="#ffb347" opacity="0.9"/>`
     : `<path d="M${r1(x1 - L * 0.09)} ${r1(headY)} L${r1(x1 - 2)} ${r1(headY + 1)} L${r1(x1 - 3)} ${r1(headY + 6)} L${r1(x1 - L * 0.085)} ${r1(headY + 5)} Z" fill="url(#head${id})" stroke="rgba(0,0,0,0.4)" stroke-width="0.8"/>`;
   const beam = opts.headlights
-    ? `<path d="M${r1(x1 - 2)} ${r1(headY + 2)} L${VIEW_W + 60} ${r1(headY - 18)} L${VIEW_W + 60} ${r1(headY + 34)} Z" fill="url(#beam${id})"/>`
+    ? `<path d="M${r1(x1 - 2)} ${r1(headY + 2)} L${VIEW_W} ${r1(headY - 12)} L${VIEW_W} ${r1(headY + 26)} Z" fill="url(#beam${id})"/>`
     : '';
   const tailY = rearTopY + 3;
   const taillight = `<path d="M${r1(x0 + 0.5)} ${r1(tailY)} L${r1(x0 + L * 0.05)} ${r1(tailY)} L${r1(x0 + L * 0.045)} ${r1(tailY + 6)} L${r1(x0 + 1)} ${r1(tailY + 6)} Z" fill="#d1162b"/>
@@ -333,7 +333,7 @@ export function renderSideView(input: RenderInput, opts: SideViewOptions = {}): 
     <radialGradient id="tire${id}"><stop offset="0.7" stop-color="#16181c"/><stop offset="1" stop-color="#0a0b0d"/></radialGradient>
     <radialGradient id="rimShine${id}" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="head${id}" x1="0" x2="1"><stop offset="0" stop-color="#cfd8e3"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-    <linearGradient id="beam${id}" x1="0" x2="1"><stop offset="0" stop-color="#e9f6ff" stop-opacity="0.35"/><stop offset="1" stop-color="#e9f6ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam${id}" gradientUnits="userSpaceOnUse" x1="${r1(x1)}" y1="0" x2="${VIEW_W}" y2="0"><stop offset="0" stop-color="#e9f6ff" stop-opacity="0.32"/><stop offset="1" stop-color="#e9f6ff" stop-opacity="0"/></linearGradient>
     <radialGradient id="shadow${id}"><stop offset="0" stop-color="#000" stop-opacity="0.75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <linearGradient id="dirt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.4" stop-color="#4a3c2a" stop-opacity="0"/><stop offset="1" stop-color="#3b2f22" stop-opacity="0.9"/></linearGradient>
   </defs>

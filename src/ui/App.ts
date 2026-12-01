@@ -223,7 +223,7 @@ export class App implements UIContext {
   toast(text: string, kind: 'info' | 'success' | 'error' | 'reward' = 'info'): void {
     const t = el(`<div class="toast ${kind}">${esc(text)}</div>`);
     this.toastRoot.appendChild(t);
-    while (this.toastRoot.children.length > 3) this.toastRoot.firstElementChild?.remove();
+    while (this.toastRoot.children.length > (window.innerWidth < 500 ? 2 : 3)) this.toastRoot.firstElementChild?.remove();
     setTimeout(() => {
       t.classList.add('out');
       setTimeout(() => t.remove(), 300);
