@@ -14,9 +14,9 @@ const STYLE_DEFAULTS: Record<BodyStyle, Omit<BodyShape, 'defaultPaint'>> = {
   muscle:   { style: 'muscle',   length: 4.85, width: 1.88, height: 0.36, cabinStart: 0.45, cabinEnd: 0.80, roofFlat: 0.55, rake: 0.6, tail: 0.5, hoodHeight: 0.62, wheelSize: 0.31, frontAxle: 0.17, rearAxle: 0.79 },
   roadster: { style: 'roadster', length: 4.0, width: 1.68, height: 0.30, cabinStart: 0.45, cabinEnd: 0.68, roofFlat: 0.2, rake: 0.7, tail: 0.4, hoodHeight: 0.60, wheelSize: 0.31, frontAxle: 0.18, rearAxle: 0.79 },
   sports:   { style: 'sports',   length: 4.35, width: 1.80, height: 0.33, cabinStart: 0.36, cabinEnd: 0.78, roofFlat: 0.35, rake: 0.75, tail: 0.3, hoodHeight: 0.46, wheelSize: 0.33, frontAxle: 0.17, rearAxle: 0.80 },
-  supercar: { style: 'supercar', length: 4.55, width: 1.98, height: 0.28, cabinStart: 0.30, cabinEnd: 0.66, roofFlat: 0.3, rake: 0.85, tail: 0.25, hoodHeight: 0.40, wheelSize: 0.36, frontAxle: 0.17, rearAxle: 0.79 },
+  supercar: { style: 'supercar', length: 4.55, width: 1.98, height: 0.29, cabinStart: 0.28, cabinEnd: 0.76, roofFlat: 0.3, rake: 0.8, tail: 0.25, hoodHeight: 0.40, wheelSize: 0.36, frontAxle: 0.17, rearAxle: 0.79 },
   rally:    { style: 'rally',    length: 4.4, width: 1.74, height: 0.40, cabinStart: 0.34, cabinEnd: 0.80, roofFlat: 0.65, rake: 0.6, tail: 0.6, hoodHeight: 0.55, wheelSize: 0.30, frontAxle: 0.17, rearAxle: 0.79 },
-  kei:      { style: 'kei',      length: 3.3, width: 1.40, height: 0.32, cabinStart: 0.40, cabinEnd: 0.70, roofFlat: 0.2, rake: 0.6, tail: 0.45, hoodHeight: 0.62, wheelSize: 0.30, frontAxle: 0.17, rearAxle: 0.81 },
+  kei:      { style: 'kei',      length: 3.3, width: 1.40, height: 0.34, cabinStart: 0.36, cabinEnd: 0.80, roofFlat: 0.2, rake: 0.6, tail: 0.45, hoodHeight: 0.62, wheelSize: 0.30, frontAxle: 0.17, rearAxle: 0.81 },
 };
 
 function body(style: BodyStyle, defaultPaint: string, overrides: Partial<BodyShape> = {}): BodyShape {
@@ -205,7 +205,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'RWD', gearbox: '6-speed manual', gears: 6, handling: 84, braking: 78, traction: 66, dragArea: 0.58,
     tuningPotential: 72, unlockLevel: 16, district: 'mountain',
     description: 'Aluminium-Monocoque, Mittelmotor, entwickelt mit einem Weltmeister.',
-    body: body('supercar', '#c41e2a', { length: 4.43, height: 0.31, cabinStart: 0.32, cabinEnd: 0.68, sideVent: true, popups: true }),
+    body: body('supercar', '#c41e2a', { length: 4.43, height: 0.31, cabinStart: 0.30, cabinEnd: 0.76, sideVent: true, popups: true }),
   },
   {
     id: 'ironside_cobrax', make: 'Ironside', model: 'Cobrax V10', year: 2003, segment: 'American Super Roadster',
@@ -221,7 +221,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'RWD', gearbox: '6-speed manual', gears: 6, handling: 88, braking: 80, traction: 68, dragArea: 0.58,
     tuningPotential: 60, unlockLevel: 17, district: 'mountain',
     description: 'Federgewicht mit Kompressor. Auf der Bergstraße kaum zu schlagen.',
-    body: body('sports', '#e6e04a', { length: 4.08, height: 0.32, cabinStart: 0.30, cabinEnd: 0.62, tail: 0.3, factorySpoiler: 3, sideVent: true }),
+    body: body('sports', '#e6e04a', { length: 4.08, height: 0.32, cabinStart: 0.30, cabinEnd: 0.76, tail: 0.3, factorySpoiler: 3, sideVent: true }),
   },
   {
     id: 'valdorf_rs6', make: 'Valdorf', model: 'RS 6 Avant', year: 2016, segment: 'German Super Estate',
@@ -263,7 +263,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'RWD', gearbox: '7-speed dual-clutch', gears: 7, handling: 90, braking: 92, traction: 76, dragArea: 0.6,
     tuningPotential: 62, unlockLevel: 26, district: 'luxury',
     description: 'Kohlefaser-Wanne, aktive Aerodynamik, Flügeltüren. Pure Wissenschaft.',
-    body: body('supercar', '#ff7a2a', { length: 4.54, height: 0.28, cabinStart: 0.32, cabinEnd: 0.64, sideVent: true }),
+    body: body('supercar', '#ff7a2a', { length: 4.54, height: 0.28, cabinStart: 0.30, cabinEnd: 0.75, sideVent: true }),
   },
   {
     id: 'marchetti_furia', make: 'Marchetti', model: 'Furia V12', year: 2015, segment: 'Italian Supercar',
@@ -271,7 +271,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'AWD', gearbox: '7-speed ISR', gears: 7, handling: 84, braking: 90, traction: 86, dragArea: 0.66,
     tuningPotential: 60, unlockLevel: 28, district: 'luxury',
     description: 'Keilform, Scherentüren, V12-Schrei. Ein Poster an der Wand – jetzt in deiner Garage.',
-    body: body('supercar', '#7ad62a', { length: 4.78, height: 0.27, cabinStart: 0.28, cabinEnd: 0.62, rake: 0.92, sideVent: true }),
+    body: body('supercar', '#7ad62a', { length: 4.78, height: 0.27, cabinStart: 0.27, cabinEnd: 0.74, rake: 0.88, sideVent: true }),
   },
 
   /* ============================== CLASS X ============================== */
@@ -289,7 +289,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'RWD', gearbox: '5-speed manual', gears: 5, handling: 80, braking: 78, traction: 70, dragArea: 0.62,
     tuningPotential: 50, unlockLevel: 32, district: 'luxury',
     description: 'Gruppe-B-Prototyp, nie homologiert. Das heiligste Auto der Szene.',
-    body: body('supercar', '#b80f17', { length: 4.48, height: 0.30, cabinStart: 0.34, cabinEnd: 0.66, factorySpoiler: 3, sideVent: true, rake: 0.8 }),
+    body: body('supercar', '#b80f17', { length: 4.48, height: 0.30, cabinStart: 0.30, cabinEnd: 0.76, factorySpoiler: 3, sideVent: true, rake: 0.75 }),
   },
   {
     id: 'velox_nocturne', make: 'Velox', model: 'Nocturne', year: 2023, segment: 'Hypercar',
@@ -297,7 +297,7 @@ export const VEHICLES: VehicleModel[] = [
     drivetrain: 'AWD', gearbox: '7-speed dual-clutch', gears: 7, handling: 92, braking: 96, traction: 94, dragArea: 0.62,
     tuningPotential: 40, unlockLevel: 36, district: 'luxury',
     description: 'Das Ende der Nahrungskette. Wer ihn besitzt, besitzt die Nacht.',
-    body: body('supercar', '#101317', { length: 4.6, height: 0.27, cabinStart: 0.34, cabinEnd: 0.64, rake: 0.9, sideVent: true, factorySpoiler: 4 }),
+    body: body('supercar', '#101317', { length: 4.6, height: 0.27, cabinStart: 0.30, cabinEnd: 0.74, rake: 0.85, sideVent: true, factorySpoiler: 4 }),
   },
 ];
 

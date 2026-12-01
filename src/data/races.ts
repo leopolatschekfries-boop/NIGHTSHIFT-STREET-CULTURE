@@ -35,7 +35,7 @@ export const RACE_EVENTS: RaceEvent[] = [
   {
     id: 'ind_timeattack', name: 'Night Shift Time Attack', district: 'industrial', mode: 'timeattack', trackId: 'warehouse_loop',
     difficulty: 'normal', opponents: 0, laps: 1, rewardCredits: 1000, rewardRep: 110, entryFee: 0, requiredLevel: 3,
-    opponentPI: 0, targets: { gold: 58, silver: 64, bronze: 72 },
+    opponentPI: 0, targets: { gold: 52, silver: 57, bronze: 64 },
     description: 'Eine fliegende Runde auf dem Container Loop. Nur du und die Uhr.',
   },
   {
@@ -63,7 +63,7 @@ export const RACE_EVENTS: RaceEvent[] = [
   {
     id: 'dt_deck_drift', name: 'Parking Deck Drift', district: 'downtown', mode: 'drift', trackId: 'deck_drift',
     difficulty: 'normal', opponents: 0, laps: 2, rewardCredits: 3600, rewardRep: 300, entryFee: 200, requiredLevel: 6,
-    opponentPI: 0, targets: { bronze: 12000, silver: 24000, gold: 42000 },
+    opponentPI: 0, targets: { bronze: 8000, silver: 18000, gold: 32000 },
     description: 'Betonsäulen, enge Rampen, quietschende Reifen im Parkhaus.',
   },
   {
@@ -74,7 +74,7 @@ export const RACE_EVENTS: RaceEvent[] = [
   {
     id: 'dt_timeattack', name: 'Downtown Time Attack', district: 'downtown', mode: 'timeattack', trackId: 'plaza_circuit',
     difficulty: 'normal', opponents: 0, laps: 1, rewardCredits: 4200, rewardRep: 320, entryFee: 0, requiredLevel: 8,
-    opponentPI: 0, targets: { gold: 66, silver: 72, bronze: 80 },
+    opponentPI: 0, targets: { gold: 58, silver: 64, bronze: 71 },
     description: 'Eine Runde Plaza Circuit. Kenne jede Bremsmarke.',
   },
   {
@@ -92,13 +92,13 @@ export const RACE_EVENTS: RaceEvent[] = [
   {
     id: 'mt_ridge_drift', name: 'Ridge Drift Masters', district: 'mountain', mode: 'drift', trackId: 'ridge_drift',
     difficulty: 'advanced', opponents: 0, laps: 1, rewardCredits: 9000, rewardRep: 700, entryFee: 600, requiredLevel: 11,
-    opponentPI: 0, targets: { bronze: 18000, silver: 36000, gold: 60000 },
+    opponentPI: 0, targets: { bronze: 12000, silver: 26000, gold: 45000 },
     description: 'Serpentinen mit perfektem Rhythmus für lange Drift-Ketten.',
   },
   {
     id: 'mt_lake_ta', name: 'Lakeside Time Attack', district: 'mountain', mode: 'timeattack', trackId: 'lake_ring',
     difficulty: 'advanced', opponents: 0, laps: 1, rewardCredits: 9500, rewardRep: 720, entryFee: 0, requiredLevel: 12,
-    opponentPI: 0, targets: { gold: 70, silver: 77, bronze: 86 },
+    opponentPI: 0, targets: { gold: 49, silver: 54, bronze: 60 },
     description: 'Eine Runde um den Bergsee. Schnelle Wechselkurven, keine Fehler.',
   },
   {
@@ -131,13 +131,13 @@ export const RACE_EVENTS: RaceEvent[] = [
   {
     id: 'lx_hills_ta', name: 'Hills Time Attack', district: 'luxury', mode: 'timeattack', trackId: 'marina_circuit',
     difficulty: 'expert', opponents: 0, laps: 1, rewardCredits: 36000, rewardRep: 2000, entryFee: 0, requiredLevel: 21,
-    opponentPI: 0, targets: { gold: 62, silver: 68, bronze: 76 },
+    opponentPI: 0, targets: { gold: 49, silver: 54, bronze: 60 },
     description: 'Eine Runde Marina Circuit gegen die Uhr.',
   },
   {
     id: 'lx_villa_drift', name: 'Villa Drift Invitational', district: 'luxury', mode: 'drift', trackId: 'villa_drift',
     difficulty: 'expert', opponents: 0, laps: 2, rewardCredits: 38000, rewardRep: 2100, entryFee: 3000, requiredLevel: 22,
-    opponentPI: 0, targets: { bronze: 24000, silver: 48000, gold: 80000 },
+    opponentPI: 0, targets: { bronze: 14000, silver: 30000, gold: 52000 },
     description: 'Auf Einladung: Drift-Show im Hof einer Villa.',
   },
   {

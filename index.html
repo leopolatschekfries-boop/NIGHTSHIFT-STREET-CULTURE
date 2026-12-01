@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>NIGHTSHIFT – Street Culture</title>
+    <meta name="description" content="NIGHTSHIFT – STREET CULTURE. Buy cars. Build legends. Own the streets. Ein Car-Culture-Spiel für Browser und Smartphone." />
+    <meta name="theme-color" content="#090B0E" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NIGHTSHIFT" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="splash">
+      <div class="brand">
+        <div class="brand-mark">NIGHT<span>SHIFT</span></div>
+        <div class="brand-sub">STREET CULTURE</div>
+        <div class="brand-claim">BUY CARS. BUILD LEGENDS. OWN THE STREETS.</div>
+        <div class="loader-bar"><i></i></div>
+        <noscript><p style="color:#B7BDC6;margin-top:20px">Bitte JavaScript aktivieren.</p></noscript>
+      </div>
+    </div>
+    <div id="game"></div>
+    <div id="app" class="hidden"></div>
+    <div id="race-layer" class="hidden"></div>
+    <div id="toast-root"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
