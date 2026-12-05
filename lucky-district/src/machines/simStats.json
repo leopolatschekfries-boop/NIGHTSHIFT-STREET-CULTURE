@@ -1,0 +1,27 @@
+{
+  "golden": {
+    "spins": 1000000,
+    "hitFrequency": 0.359363,
+    "stdDev": 2.359246008868897
+  },
+  "neon": {
+    "spins": 1000000,
+    "hitFrequency": 0.509693,
+    "stdDev": 2.501472446654338
+  },
+  "treasure": {
+    "spins": 1000000,
+    "hitFrequency": 0.521273,
+    "stdDev": 1.8439798310928133
+  },
+  "royal": {
+    "spins": 1000000,
+    "hitFrequency": 0.523342,
+    "stdDev": 2.0250228295411574
+  },
+  "space": {
+    "spins": 1000000,
+    "hitFrequency": 0.511978,
+    "stdDev": 1.4800157084426404
+  }
+}

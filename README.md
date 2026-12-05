@@ -1,5 +1,7 @@
 # NIGHTSHIFT – STREET CULTURE
 
+> Dieses Repository enthält außerdem **[LUCKY DISTRICT](lucky-district/README.md)** – eine eigenständige Slot-Arcade-PWA (virtuelle Credits, kein Echtgeld) im Ordner `lucky-district/`.
+
 **BUY CARS. BUILD LEGENDS. OWN THE STREETS.**
 
 Ein Car-Culture-, Street-Racing- und Garagen-Management-Spiel für Smartphone und Desktop-Browser.
