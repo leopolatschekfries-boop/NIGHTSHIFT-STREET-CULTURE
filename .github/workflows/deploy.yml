@@ -23,20 +23,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            lucky-district/package-lock.json
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # LUCKY DISTRICT slot arcade, published under /lucky-district/
-      - name: Build LUCKY DISTRICT
-        working-directory: lucky-district
-        run: |
-          npm ci
-          npm test
-          npm run build
-      - run: mkdir -p dist/lucky-district && cp -r lucky-district/dist/. dist/lucky-district/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
