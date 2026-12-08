@@ -40,6 +40,11 @@ Jeder Automat ist vollständig in `src/machines/math.ts` definiert (Symbole, Aus
 
 `npm run rtp` gibt die komplette Aufschlüsselung aus; `npm run rtp -- --write` erneuert die simulierten Trefferquoten in `src/machines/simStats.json`.
 
+## Online spielen
+
+Nach dem Merge in `main` baut der Workflow `.github/workflows/deploy.yml` beide Spiele und veröffentlicht LUCKY DISTRICT auf GitHub Pages unter
+**https://leopolatschekfries-boop.github.io/NIGHTSHIFT-STREET-CULTURE/lucky-district/** (installierbar, offline spielbar).
+
 ## Installation & Start
 
 Voraussetzung: Node.js ≥ 20.
